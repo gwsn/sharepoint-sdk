@@ -51,6 +51,7 @@ class FileService
     public function setApiConnector(?ApiConnector $apiConnector): FileService
     {
         $this->apiConnector = $apiConnector;
+        $this->folderService = $this->folderService->setApiConnector($apiConnector);
         return $this;
     }
 
