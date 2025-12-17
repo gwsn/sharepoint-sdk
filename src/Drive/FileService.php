@@ -31,9 +31,9 @@ class FileService
         bool   $verify = true
     )
     {
+        $this->folderService = new FolderService($accessToken, $driveId, $requestTimeout, $verify);
         $this->setApiConnector(new ApiConnector($accessToken, $requestTimeout, $verify));
         $this->setDriveId($driveId);
-        $this->folderService = new FolderService($accessToken, $driveId, $requestTimeout, $verify);
     }
 
     /**
@@ -51,6 +51,7 @@ class FileService
     public function setApiConnector(?ApiConnector $apiConnector): FileService
     {
         $this->apiConnector = $apiConnector;
+        $this->folderService = $this->folderService->setApiConnector($apiConnector);
         return $this;
     }
 
